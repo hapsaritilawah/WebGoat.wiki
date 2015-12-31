@@ -1,4 +1,4 @@
-### Bug #1
+### Bug #1 Empty database password in org.owasp.webgoat.session.DatabaseUtilities.getHsqldbConnection(String, WebgoatContext) [Scary(7), Normal confidence]
 ```java
 private static Connection getHsqldbConnection(String user, WebgoatContext context) throws ClassNotFoundException, SQLException
 {
@@ -18,7 +18,7 @@ private static Connection getHsqldbConnection(String user, WebgoatContext contex
 }
 ```
 
-### Bug #2
+### Bug #2 Empty database password in org.owasp.webgoat.session.UserDatabase.open() [Scary(7), Normal confidence]
 ```java
 public boolean open() {
 	try {
@@ -58,7 +58,7 @@ public boolean open() {
 }
 ```
 
-### Bug #3
+### Bug #3 org.owasp.webgoat.lessons.AbstractLesson.isAuthorized(WebSession, String, String) passes a nonconstant String to an execute or addBatch method on an SQL statement [Troubling(10), High confidence]
 ```java
 public boolean isAuthorized(WebSession s, String role, String functionId) {
 	logger.info("Checking if " + role + " authorized for: " + functionId);
@@ -107,13 +107,13 @@ public boolean isAuthorized(WebSession s, String role, String functionId) {
 }
 ```
 
-### Bug #4
+### Bug #4 org.owasp.webgoat.HammerHead.propertiesPath isn't final and can't be protected from malicious code [Of Concern(18), Normal confidence]
 ```java
 private final static String PROPERTIES_FILENAME = HammerHead.propertiesPath;
 ```
 tidak ada perbaikan
 
-### Bug #5
+### Bug #5 org.owasp.webgoat.HammerHead.httpDateFormat should be package protected [Of Concern(18), Normal confidence]
 ```java
 protected static SimpleDateFormat httpDateFormat;
 ```
@@ -122,7 +122,7 @@ perbaikan:
 private static SimpleDateFormat httpDateFormat;
 ```
 
-### Bug #6
+### Bug #6 org.owasp.webgoat.session.Screen.MAIN_SIZE isn't final but should be [Of Concern(20), Low confidence]
 ```java
 public static int MAIN_SIZE = 375;
 ```
@@ -131,7 +131,7 @@ perbaikan:
 public static final int MAIN_SIZE = 375;
 ```
 
-### Bug #7
+### Bug #7 org.owasp.webgoat.lessons.admin.ViewDatabase.createContent(WebSession) passes a nonconstant String to an execute or addBatch method on an SQL statement [Of Concern(15), Low confidence]
 ```java
 protected Element createContent(WebSession s)
 {
@@ -175,7 +175,7 @@ protected Element createContent(WebSession s)
 ```
 tidak ada perbaikan
 
-### Bug #8
+### Bug #8 org.owasp.webgoat.session.CreateDB.createTransactionTable(Connection) passes a nonconstant String to an execute or addBatch method on an SQL statement [Of Concern(15), Low confidence]
 ```java
 private void createTransactionTable(Connection connection) throws SQLException
 {
@@ -288,7 +288,7 @@ private void createTransactionTable(Connection connection) throws SQLException
 	}
 }
 ```
-### Bug #9
+### Bug #9 org.owasp.webgoat.session.UserDatabase.getTableCount(String) passes a nonconstant String to an execute or addBatch method on an SQL statement [Of Concern(15), Low confidence]
 ```java
 private final String QUERY_TABLE_COUNT = "SELECT count(id) AS count FROM table;";
 
