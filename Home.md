@@ -1,3 +1,8 @@
+
+![findbugs preferences](https://dl.dropboxusercontent.com/u/43317552/preferences.png)
+
+![Webgoat bugs](https://dl.dropboxusercontent.com/u/43317552/bugs.png)
+
 1. WebGoat/webgoat-container/src/main/java/org/owasp/webgoat/session/DatabaseUtilities.java:134 
 Empty database password in org.owasp.webgoat.session.DatabaseUtilities.getHsqldbConnection(String, WebgoatContext) [Scary(7), Normal confidence]
 2. WebGoat/webgoat-container/src/main/java/org/owasp/webgoat/session/UserDatabase.java:51 
