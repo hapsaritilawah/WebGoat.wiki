@@ -6,7 +6,7 @@ private static Connection getHsqldbConnection(String user, WebgoatContext contex
 	return DriverManager.getConnection(url, "sa", "");
 }
 ```
-perbaikan:
+Bug karena koneksi ke database menggunakan password kosong adalah tidak aman. Selain itu, username "sa" dan password "" merupakan nilai default dari hsqldb. Dari segi security, penggunaan nilai default jelas tidak aman. Idealnya perbaikan dilakukan dengan tidak menggunakan nilai default, gunakan strong password, dan password tidak di-hardcoded. Namun perbaikan tersebut tidak dilakukan karena harus mengubah konfigurasi database. Oleh karena itu disini hanya dilakukan perbaikan agar lolos code analysis findbugs yaitu dengan menggunakan Properties.
 ```java
 private static Connection getHsqldbConnection(String user, WebgoatContext context) throws ClassNotFoundException, SQLException
 {
@@ -36,7 +36,7 @@ public boolean open() {
 	return true;
 }
 ```
-perbaikan:
+Sama seperti bug #1, bug ini disebabkan penggunaan password kosong untuk koneksi ke database. Perbaikan yang dilakukan sama seperti bug #1 yaitu menggunakan Properties (hanya untuk lolos code analysis findbugs).
 ```java
 public boolean open() {
 	try {
@@ -81,7 +81,7 @@ public boolean isAuthorized(WebSession s, String role, String functionId) {
 	return authorized;
 }
 ```
-perbaikan:
+Bug karena konkatenasi string pada sql query (string tidak disanitasi sebelumnya) adalah tidak aman, vulnerable dengan SQL injection attack. Perbaikan dilakukan dengan menggunakan PreparedStatement.
 ```java
 public boolean isAuthorized(WebSession s, String role, String functionId) {
 	logger.info("Checking if " + role + " authorized for: " + functionId);
@@ -111,13 +111,13 @@ public boolean isAuthorized(WebSession s, String role, String functionId) {
 ```java
 private final static String PROPERTIES_FILENAME = HammerHead.propertiesPath;
 ```
-tidak ada perbaikan
+Bug karena PROPERTIES_FILENAME yang seharusnya konstan di-assign dengan HammerHead.propertiesPath yang tidak konstan (bukan variabel final). Idealnya bug diperbaiki dengan assign konstanta dengan nilai konstan dan menghindari penggunaan variabel static. Namun dalam kasus ini tidak dapat dilakukan perbaikan karena berhubungan dengan logika program.
 
 ### Bug #5 org.owasp.webgoat.HammerHead.httpDateFormat should be package protected [Of Concern(18), Normal confidence]
 ```java
 protected static SimpleDateFormat httpDateFormat;
 ```
-perbaikan:
+Bug karena penggunaan variabel static non-final vulnerable terhadap modifikasi yang tidak diinginkan. Perbaikan dilakukan dengan mengubah variabel tersebut menjadi private.
 ```java
 private static SimpleDateFormat httpDateFormat;
 ```
@@ -126,7 +126,7 @@ private static SimpleDateFormat httpDateFormat;
 ```java
 public static int MAIN_SIZE = 375;
 ```
-perbaikan:
+Bug karena variabel tersebut seharusnya final. Perbaikan dilakukan dengan mengubahnya menjadi final.
 ```java
 public static final int MAIN_SIZE = 375;
 ```
@@ -173,7 +173,7 @@ protected Element createContent(WebSession s)
 	return (ec);
 }
 ```
-tidak ada perbaikan
+
 
 ### Bug #8 org.owasp.webgoat.session.CreateDB.createTransactionTable(Connection) passes a nonconstant String to an execute or addBatch method on an SQL statement [Of Concern(15), Low confidence]
 ```java
@@ -230,7 +230,7 @@ private void createTransactionTable(Connection connection) throws SQLException
 	}
 }
 ```
-perbaikan:
+Sama seperti bug #3 yaitu konkatenasi string pada sql query. Perbaikan dilakukan dengan menggunakan PreparedStatement.
 ```java
 private void createTransactionTable(Connection connection) throws SQLException
 {
@@ -311,7 +311,7 @@ public int getTableCount(String tableName) {
 	return count;
 }
 ```
-perbaikan:
+Sama seperti bug #3 dan #8 yaitu konkatenasi string pada sql query. Perbaikan dilakukan dengan menggunakan PreparedStatement.
 ```java
 private final String QUERY_TABLE_COUNT = "SELECT count(id) AS count FROM ?;";
 
