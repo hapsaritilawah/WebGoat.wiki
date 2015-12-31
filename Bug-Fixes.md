@@ -173,7 +173,7 @@ protected Element createContent(WebSession s)
 	return (ec);
 }
 ```
-
+Bug karena query sql berasal dari user input (WebSession) vulnerable terhadap SQL injection attack. Bug ini tidak dapat diperbaiki dengan PreparedStatement karena query sql tidak konstan. Fungsi sanitasi dapat digunakan untuk mencegah sql injection, namun sementara ini findbugs belum dapat membedakan apakah string query sudah disanitasi atau belum. 
 
 ### Bug #8 org.owasp.webgoat.session.CreateDB.createTransactionTable(Connection) passes a nonconstant String to an execute or addBatch method on an SQL statement [Of Concern(15), Low confidence]
 ```java
