@@ -1,7 +1,6 @@
 Laporan Secure Programming Final Assignment
 
 Hapsari Tilawah
-
 23214005
 
 * [WebGoat Code Analysis Using FindBugs](https://github.com/hapsaritilawah/WebGoat/wiki/WebGoat-Code-Analysis-Using-FindBugs)
